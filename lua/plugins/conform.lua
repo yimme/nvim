@@ -40,6 +40,7 @@ return {
           javascript = js_formatters,
           python = { 'autopep8' },
           go = { 'gofmt' },
+          rust = { 'rustfmt' },
         },
         formatters = {
           eslint_d = {
