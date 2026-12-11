@@ -38,7 +38,7 @@ return {
           vue = js_formatters,
           typescript = js_formatters,
           javascript = js_formatters,
-          python = { 'autopep8' },
+          python = { 'ruff_format' },
           go = { 'gofmt' },
           rust = { 'rustfmt' },
         },

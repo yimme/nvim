@@ -11,8 +11,13 @@ return {
   dependencies = {
     -- Server configs (lsp/*.lua). Our own overrides live in after/lsp/ so they win over these.
     'neovim/nvim-lspconfig',
-    { 'mason-org/mason.nvim', opts = {
-      ensure_installed = { 'eslint_d', 'prettierd', 'autopep8' },
-    } },
+    { 'mason-org/mason.nvim', opts = {} },
+    -- Formatters/linters (non-LSP tools); mason.nvim itself has no ensure_installed option
+    {
+      'WhoIsSethDaniel/mason-tool-installer.nvim',
+      opts = {
+        ensure_installed = { 'eslint_d', 'prettierd', 'stylua', 'ruff' },
+      },
+    },
   },
 }
