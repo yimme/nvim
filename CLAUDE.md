@@ -15,9 +15,9 @@ This is a Neovim configuration using **lazy.nvim** as the plugin manager. All co
 
 **Plugin specs:** Each file in `lua/plugins/` returns a lazy.nvim plugin spec table. The `lua/plugins/init.lua` returns an empty table — it exists so lazy.nvim can auto-import the `plugins` directory.
 
-**LSP configs:** Native `vim.lsp` configs live in `lsp/` (one file per server). Servers are selectively enabled in `init.lua` via `vim.lsp.enable{}`. Mason handles installation; mason-lspconfig's `automatic_enable` is used for most servers, with `vtsls` and `vue_ls` excluded from auto-enable (they're manually enabled in init.lua).
+**LSP configs:** Base server configs come from nvim-lspconfig. Our customizations live in `after/lsp/<server>.lua` and contain only the fields we override (they must be in `after/` so they take precedence over nvim-lspconfig's `lsp/` files; lists like `filetypes` replace the default rather than merge). Servers are selectively enabled in `init.lua` via `vim.lsp.enable{}`. Mason handles installation; mason-lspconfig's `automatic_enable` is used for most servers, with `vtsls` and `vue_ls` excluded from auto-enable (they're manually enabled in init.lua).
 
-**Vue + TypeScript setup:** `vtsls` is configured as the primary TS server with `@vue/typescript-plugin` for Vue support. `vue_ls` delegates tsserver requests back to `vtsls` via a custom `on_init` handler — these two servers work as a pair.
+**Vue + TypeScript setup:** `vtsls` is configured as the primary TS server with `@vue/typescript-plugin` for Vue support (`after/lsp/vtsls.lua` adds the `vue` filetype and the plugin). `vue_ls` delegates tsserver requests back to `vtsls` via the `on_init` handler from nvim-lspconfig — these two servers work as a pair.
 
 ## Key Plugin Responsibilities
 

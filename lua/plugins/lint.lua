@@ -19,7 +19,7 @@ return {
     local function has_eslint_config(bufnr)
       local bufname = vim.api.nvim_buf_get_name(bufnr)
       local path = vim.fs.dirname(bufname)
-      return #vim.fs.find(eslint_config_files, { upward = true, path = path, type = 'file' }) > 0
+      return #vim.fs.find(eslint_config_files, { upward = true, path = path, type = 'file', follow = true }) > 0
     end
 
     local eslint_fts = { 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue' }

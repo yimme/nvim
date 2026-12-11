@@ -16,7 +16,7 @@ return {
           '.eslintrc.yml',
         }
 
-        local found = vim.fs.find(config_files, { upward = true, path = path, type = 'file' })
+        local found = vim.fs.find(config_files, { upward = true, path = path, type = 'file', follow = true })
         return #found > 0
       end
 

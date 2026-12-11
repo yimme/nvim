@@ -9,6 +9,8 @@ return {
     },
   },
   dependencies = {
+    -- Server configs (lsp/*.lua). Our own overrides live in after/lsp/ so they win over these.
+    'neovim/nvim-lspconfig',
     { 'mason-org/mason.nvim', opts = {
       ensure_installed = { 'eslint_d', 'prettierd', 'autopep8' },
     } },

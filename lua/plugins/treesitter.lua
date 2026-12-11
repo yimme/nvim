@@ -24,20 +24,9 @@ return {
         end,
       })
 
-      local function incremental_selection()
-        local ts_utils = require 'nvim-treesitter.ts_utils'
-        local node = ts_utils.get_node_at_cursor()
-        if not node then
-          return
-        end
-        local start_row, start_col, end_row, end_col = node:range()
-        vim.api.nvim_buf_set_mark(0, '<', start_row + 1, start_col, {})
-        vim.api.nvim_buf_set_mark(0, '>', end_row + 1, end_col, {})
-        vim.cmd 'normal! v'
-        vim.cmd 'normal! `<v`>'
-      end
-
-      vim.keymap.set('n', 'gnn', incremental_selection, { desc = 'Start incremental selection' })
+      -- Built-in treesitter selection (Nvim 0.12+): in Visual mode `an`/`in` grow/shrink, `]n`/`[n` move to siblings.
+      -- `remap` is needed because `an` is itself a default mapping.
+      vim.keymap.set('n', 'gnn', 'van', { remap = true, desc = 'Start incremental selection' })
     end,
   },
 }

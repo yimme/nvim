@@ -8,10 +8,10 @@ local vue_plugin = {
   enableForWorkspaceTypeScriptVersions = true,
 }
 
+-- Overrides on top of nvim-lspconfig's vtsls
 return {
-  cmd = { 'vtsls', '--stdio' },
+  -- The default excludes vue; we need it for the @vue/typescript-plugin pairing with vue_ls
   filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
-  root_markers = { 'package.json', 'tsconfig.json' },
   settings = {
     typescript = {
       -- Report noUnusedParameters/noUnusedLocals etc. with the severity tsc uses (error), not as warnings
